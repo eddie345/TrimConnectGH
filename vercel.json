@@ -1,0 +1,13 @@
+{
+  "buildCommand": "cd TechTrim && npm run build",
+  "outputDirectory": "TechTrim/dist",
+  "devCommand": "cd TechTrim && npm run dev",
+  "installCommand": "cd TechTrim && npm install",
+  "framework": "vite",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
