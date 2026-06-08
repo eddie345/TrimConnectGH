@@ -4,7 +4,6 @@
   "devCommand": "npm run dev",
   "installCommand": "npm install",
   "framework": "vite",
-  "rootDirectory": "TechTrim",
   "rewrites": [
     {
       "source": "/(.*)",
@@ -12,7 +11,7 @@
     }
   ],
   "functions": {
-    "api/**": {
+    "api/**/*.js": {
       "excluded": true
     }
   }
