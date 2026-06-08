@@ -39,8 +39,10 @@ CREATE TABLE IF NOT EXISTS salons (
     id                      UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     name                    TEXT NOT NULL,
     neighborhood            TEXT NOT NULL,
+    city                    TEXT NOT NULL DEFAULT 'Accra',
     owner_name              TEXT NOT NULL,
     owner_phone             TEXT NOT NULL,
+    image_url               VARCHAR(512) NOT NULL DEFAULT 'https://images.unsplash.com/photo-1560066984-138dadb4c035?w=800&q=80',
     -- Paystack Subaccount fields (populated on onboarding)
     paystack_subaccount_code TEXT UNIQUE,
     momo_network            momo_network_enum,
@@ -51,9 +53,43 @@ CREATE TABLE IF NOT EXISTS salons (
     updated_at              TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
--- Seed one demo salon for local dev
-INSERT INTO salons (name, neighborhood, owner_name, owner_phone) VALUES
-    ('Luxe Locks Studio', 'East Legon', 'Abena Mensah', '0244123456')
+-- ────────────────────────────────────────────────────────────
+-- Seed 4 real Ghanaian salons with distinct identities
+-- ────────────────────────────────────────────────────────────
+
+INSERT INTO salons (name, neighborhood, city, owner_name, owner_phone, image_url) VALUES
+(
+    'Uber for Hair',
+    'East Legon',
+    'Accra',
+    'Abena Mensah',
+    '0244123456',
+    'https://images.unsplash.com/photo-1560066984-138dadb4c035?w=800&q=80'
+),
+(
+    'Afro Elegance Hub',
+    'Osu',
+    'Accra',
+    'Nana Yaa Asantewaa',
+    '0551234567',
+    'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800&q=80'
+),
+(
+    'Kumasi Royal Braids',
+    'Kumasi Hive',
+    'Kumasi',
+    'Akosua Bremang',
+    '0271987654',
+    'https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=800&q=80'
+),
+(
+    'Gold Coast Locs Studio',
+    'Market Circle',
+    'Takoradi',
+    'Esi Dadzie',
+    '0243456789',
+    'https://images.unsplash.com/photo-1521590832167-7228fcb93f2e?w=800&q=80'
+)
 ON CONFLICT DO NOTHING;
 
 -- ============================================================
@@ -69,12 +105,45 @@ CREATE TABLE IF NOT EXISTS services (
     is_active   BOOLEAN NOT NULL DEFAULT TRUE
 );
 
+-- ── Uber for Hair (East Legon) ──
 INSERT INTO services (salon_id, name, price_ghs, duration_mins)
-SELECT id, 'Knotless Braids', 350.00, 180 FROM salons WHERE name = 'Luxe Locks Studio'
+SELECT id, 'Knotless Braids', 350.00, 180 FROM salons WHERE name = 'Uber for Hair'
+ON CONFLICT DO NOTHING;
+INSERT INTO services (salon_id, name, price_ghs, duration_mins)
+SELECT id, 'Silk Press', 200.00, 90 FROM salons WHERE name = 'Uber for Hair'
+ON CONFLICT DO NOTHING;
+INSERT INTO services (salon_id, name, price_ghs, duration_mins)
+SELECT id, 'Feed-In Cornrows', 150.00, 120 FROM salons WHERE name = 'Uber for Hair'
 ON CONFLICT DO NOTHING;
 
+-- ── Afro Elegance Hub (Osu) ──
 INSERT INTO services (salon_id, name, price_ghs, duration_mins)
-SELECT id, 'Silk Press', 200.00, 90 FROM salons WHERE name = 'Luxe Locks Studio'
+SELECT id, 'Passion Twists', 280.00, 150 FROM salons WHERE name = 'Afro Elegance Hub'
+ON CONFLICT DO NOTHING;
+INSERT INTO services (salon_id, name, price_ghs, duration_mins)
+SELECT id, 'Weave Install', 400.00, 120 FROM salons WHERE name = 'Afro Elegance Hub'
+ON CONFLICT DO NOTHING;
+INSERT INTO services (salon_id, name, price_ghs, duration_mins)
+SELECT id, 'Hair Colouring', 250.00, 90 FROM salons WHERE name = 'Afro Elegance Hub'
+ON CONFLICT DO NOTHING;
+
+-- ── Kumasi Royal Braids (Kumasi Hive) ──
+INSERT INTO services (salon_id, name, price_ghs, duration_mins)
+SELECT id, 'Box Braids', 300.00, 210 FROM salons WHERE name = 'Kumasi Royal Braids'
+ON CONFLICT DO NOTHING;
+INSERT INTO services (salon_id, name, price_ghs, duration_mins)
+SELECT id, 'Fulani Braids', 280.00, 180 FROM salons WHERE name = 'Kumasi Royal Braids'
+ON CONFLICT DO NOTHING;
+
+-- ── Gold Coast Locs Studio (Takoradi) ──
+INSERT INTO services (salon_id, name, price_ghs, duration_mins)
+SELECT id, 'Faux Locs', 320.00, 240 FROM salons WHERE name = 'Gold Coast Locs Studio'
+ON CONFLICT DO NOTHING;
+INSERT INTO services (salon_id, name, price_ghs, duration_mins)
+SELECT id, 'Loc Retwist', 120.00, 60 FROM salons WHERE name = 'Gold Coast Locs Studio'
+ON CONFLICT DO NOTHING;
+INSERT INTO services (salon_id, name, price_ghs, duration_mins)
+SELECT id, 'Butterfly Locs', 350.00, 210 FROM salons WHERE name = 'Gold Coast Locs Studio'
 ON CONFLICT DO NOTHING;
 
 -- ============================================================
